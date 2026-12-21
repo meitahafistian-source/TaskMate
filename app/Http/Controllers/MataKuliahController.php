@@ -4,19 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\MataKuliah;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class MataKuliahController extends Controller
 {
     public function index()
     {
-        $mataKuliah = MataKuliah::latest()->get();
+        $mataKuliah = MataKuliah::where('pengguna_id', Auth::id())
+            ->latest()
+            ->get();
 
         return view('mata_kuliah.index', compact('mataKuliah'));
-    }
-
-    public function create()
-    {
-        return view('mata_kuliah.create');
     }
 
     public function store(Request $request)
@@ -27,38 +26,42 @@ class MataKuliahController extends Controller
             'semester' => 'required|integer|min:1|max:8',
         ]);
 
+        $data['pengguna_id'] = Auth::id();
+
         MataKuliah::create($data);
 
         return redirect()->route('mata_kuliah.index')
             ->with('success', 'Mata kuliah berhasil ditambahkan.');
     }
 
-    public function edit(MataKuliah $mata_kuliah)
+    public function update(Request $request, string $id)
     {
-        return view('mata_kuliah.edit', [
-            'mataKuliah' => $mata_kuliah,
-        ]);
-    }
+        $mataKuliah = MataKuliah::where('id', $id)
+            ->where('pengguna_id', Auth::id())
+            ->firstOrFail();
 
-    public function update(Request $request, MataKuliah $mata_kuliah)
-    {
         $data = $request->validate([
             'nama_matkul' => 'required|string|max:255',
             'dosen' => 'required|string|max:255',
             'semester' => 'required|integer|min:1|max:8',
         ]);
 
-        $mata_kuliah->update($data);
+        $mataKuliah->update($data);
 
         return redirect()->route('mata_kuliah.index')
             ->with('success', 'Mata kuliah berhasil diperbarui.');
     }
 
-    public function destroy(MataKuliah $mata_kuliah)
+    public function destroy(string $id)
     {
-        $mata_kuliah->delete();
+        $mataKuliah = MataKuliah::where('id', $id)
+            ->where('pengguna_id', Auth::id())
+            ->firstOrFail();
+
+        $mataKuliah->delete();
 
         return redirect()->route('mata_kuliah.index')
             ->with('success', 'Mata kuliah berhasil dihapus.');
     }
 }
+

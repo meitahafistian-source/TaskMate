@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        if (!Schema::hasColumn('pengguna', 'recovery_pin')) {
+            Schema::table('pengguna', function (Blueprint $table) {
+                $table->string('recovery_pin')->nullable();
+            });
+        }
+    }
+
+    public function down(): void
+    {
+        Schema::table('pengguna', function (Blueprint $table) {
+            $table->dropColumn('recovery_pin');
+        });
+    }
+};

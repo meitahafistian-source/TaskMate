@@ -1,210 +1,254 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - To-Do List Mahasiswa</title>
-
-    <style> 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
+    <title>Login - TaskMate</title>
+    <style>
+        * { box-sizing: border-box; }
 
         body {
+            margin: 0;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             padding: 20px;
-            background: linear-gradient(135deg, #101d3a, #293f78, #6655a5);
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
         }
 
-        .login-container {
+        .container {
             width: 100%;
             max-width: 420px;
             background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
-        }
-
-        .logo {
-            width: 65px;
-            height: 65px;
-            background: #e9edff;
-            color: #4056a1;
+            padding: 35px;
             border-radius: 18px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 30px;
-            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px #00000012;
         }
 
-        .heading {
+        h1 {
             text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .heading h2 {
-            color: #1d2b4f;
-            font-size: 25px;
+            color: #4f46e5;
             margin-bottom: 8px;
         }
 
-        .heading p {
-            color: #8790a5;
-            font-size: 14px;
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 28px;
         }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
+        label {
             display: block;
-            margin-bottom: 8px;
-            color: #34415e;
-            font-size: 14px;
-            font-weight: 600;
+            margin: 15px 0 8px;
+            color: #334155;
         }
 
-        .form-group input {
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
             width: 100%;
-            padding: 13px 15px;
-            border: 1px solid #dce1ec;
-            border-radius: 10px;
-            outline: none;
-            font-size: 14px;
-            transition: 0.3s;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
         }
 
-        .form-group input:focus {
-            border-color: #586fc1;
-            box-shadow: 0 0 0 3px rgba(88, 111, 193, 0.12);
+        .password-wrap {
+            position: relative;
         }
 
-        .error-message {
-            background: #fff0f0;
-            color: #d33b3b;
-            padding: 12px;
-            border-radius: 9px;
+        .password-wrap input {
+            padding-right: 45px;
+        }
+
+        .show-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: none;
+            color: #4f46e5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }
+
+        .show-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin: 18px 0;
             font-size: 13px;
-            margin-bottom: 20px;
         }
 
-        .btn-login {
+        .options label {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        a {
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .submit {
             width: 100%;
             padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #4056a1, #7057b8);
+            border: 0;
+            border-radius: 8px;
+            background: #4f46e5;
             color: white;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
         }
 
-        .btn-login:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
+        .submit:hover {
+            background: #4338ca;
         }
 
-        .register-link {
-            text-align: center;
-            margin-top: 25px;
-            color: #8790a5;
-            font-size: 14px;
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
         }
 
-        .register-link a {
-            color: #5268b2;
-            text-decoration: none;
-            font-weight: 600;
+        .success {
+            background: #dcfce7;
+            color: #166534;
         }
 
-        .register-link a:hover {
-            text-decoration: underline;
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
         }
 
         .footer {
             text-align: center;
-            margin-top: 30px;
-            color: #a0a7b8;
-            font-size: 12px;
-        }
-
-        @media (max-width: 480px) {
-            .login-container {
-                padding: 30px 23px;
-            }
+            margin-top: 22px;
+            font-size: 14px;
+            color: #64748b;
         }
     </style>
 </head>
-
 <body>
+    <div class="container">
+        <h1>TaskMate</h1>
+        <p class="subtitle">Selamat datang kembali! Silakan login.</p>
 
-    <div class="login-container">
-
-        <div class="logo">✓</div>
-
-        <div class="heading">
-            <h2>Selamat Datang!</h2>
-            <p>Silakan login untuk mengelola daftar tugas kuliahmu.</p>
-        </div>
+        @if (session('status'))
+            <div class="message success">{{ session('status') }}</div>
+        @endif
 
         @if ($errors->any())
-            <div class="error-message">
-                {{ $errors->first() }}
+            <div class="message error">
+                @foreach ($errors->all() as $error)
+                    <div>{{ $error }}</div>
+                @endforeach
             </div>
         @endif
 
-        <form action="{{ route('login.store') }}" method="POST">
+        <form method="POST" action="{{ route('login.store') }}">
             @csrf
 
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Masukkan email kamu"
-                    value="{{ old('email') }}"
-                    required
-                >
-            </div>
+            <label for="email">Email</label>
+            <input
+                type="email"
+                name="email"
+                id="email"
+                value="{{ old('email') }}"
+                required
+                autofocus
+                autocomplete="username"
+                placeholder="Masukkan email"
+            >
 
-            <div class="form-group">
-                <label for="password">Password</label>
+            <label for="password">Password</label>
+            <div class="password-wrap">
                 <input
                     type="password"
-                    id="password"
                     name="password"
-                    placeholder="Masukkan password"
+                    id="password"
                     required
+                    autocomplete="current-password"
+                    placeholder="Masukkan password"
                 >
+
+                <button
+                    type="button"
+                    class="show-btn"
+                    onclick="togglePassword()"
+                    aria-label="Tampilkan password"
+                >
+                    <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
             </div>
 
-            <button type="submit" class="btn-login">
-                Login Sekarang
-            </button>
+            <div class="options">
+                <label>
+                    <input type="checkbox" name="remember">
+                    Ingat saya
+                </label>
+
+                <a href="{{ route('password.request') }}">
+                    Lupa Password?
+                </a>
+            </div>
+
+            <button type="submit" class="submit">Login</button>
         </form>
 
-        <div class="register-link">
+        <div class="footer">
             Belum punya akun?
             <a href="{{ route('register') }}">Daftar sekarang</a>
+            <p><a href="{{ url('/') }}">← Kembali ke halaman utama</a></p>
         </div>
-
-        <div class="footer">
-            To-Do List Mahasiswa &copy; {{ date('Y') }}
-        </div>
-
     </div>
 
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('eyeIcon');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerHTML = `
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 10.6a2 2 0 002.8 2.8"/>
+                    <path d="M9.9 5.2A10.8 10.8 0 0112 5c6.4 0 10 7 10 7a15.5 15.5 0 01-3 3.8"/>
+                    <path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a10.8 10.8 0 004.1-.8"/>
+                `;
+            } else {
+                input.type = 'password';
+                icon.innerHTML = `
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+            }
+        }
+    </script>
 </body>
 </html>

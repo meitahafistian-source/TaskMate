@@ -6,9 +6,9 @@
     <title>@yield('title', 'Aplikasi Capstone')</title>
 </head>
 <body>
-    @include('partials.navbar')
+    @include('partials.navbar') 
  
-    <main>
+    <main style = "padding: 20px; min-height: 80vh;">
         @yield('content')
     </main>
 

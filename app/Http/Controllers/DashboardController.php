@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Auth;
+use App\Models\MataKuliah;
 use App\Models\Tugas;
-use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
@@ -28,11 +28,15 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        $totalMataKuliah = MataKuliah::where('pengguna_id', $userId)->count();
+
         return view('dashboard', compact(
             'totalTugas',
             'tugasBelum',
             'tugasSelesai',
-            'tugasTerbaru'
+            'tugasTerbaru',
+            'totalMataKuliah'
         ));
     }
 }
+
