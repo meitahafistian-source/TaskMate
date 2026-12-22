@@ -125,26 +125,3 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');    
 });
 
-// TEMPORARY MIGRATE ROUTE — HAPUS SETELAH MIGRASI BERHASIL
-Route::get('/run-migrate-taskmate2026', function () {
-    try {
-        // Clear config cache dulu
-        \Illuminate\Support\Facades\Artisan::call('config:clear');
-
-        // Debug: tampilkan nilai env yang terbaca server
-        $debug = [
-            'DB_HOST' => env('DB_HOST'),
-            'DB_PORT' => env('DB_PORT'),
-            'DB_DATABASE' => env('DB_DATABASE'),
-            'DB_USERNAME' => env('DB_USERNAME'),
-            'DB_SSL_CA' => env('DB_SSL_CA') ? '(ada, panjang: ' . strlen(env('DB_SSL_CA')) . ')' : '(kosong)',
-            'MYSQL_ATTR_SSL_CA' => env('MYSQL_ATTR_SSL_CA') ?: '(kosong)',
-        ];
-
-        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-        $out = \Illuminate\Support\Facades\Artisan::output();
-        return '<pre>ENV: ' . json_encode($debug, JSON_PRETTY_PRINT) . "\n\nOK: " . $out . '</pre>';
-    } catch (\Throwable $e) {
-        return '<pre>ERROR: ' . $e->getMessage() . "\n\nENV: " . json_encode($debug ?? [], JSON_PRETTY_PRINT) . '</pre>';
-    }
-});
