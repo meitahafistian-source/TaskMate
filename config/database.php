@@ -62,24 +62,19 @@ return [
             'options' => (function () {
                 if (!extension_loaded('pdo_mysql')) return [];
 
-                // Jika cert disimpan sebagai string di env (DB_SSL_CA), tulis ke file temp
-                $certContent = env('DB_SSL_CA');
-                if ($certContent) {
-                    $certContent = str_replace('\n', "\n", $certContent);
-                    $tmpFile = sys_get_temp_dir() . '/aiven-ca.pem';
-                    file_put_contents($tmpFile, $certContent);
-                    $attr = PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA;
-                    return [$attr => $tmpFile];
+                // Aktifkan SSL hanya jika DB_SSL=true secara eksplisit
+                if (env('DB_SSL', false)) {
+                    $certContent = env('DB_SSL_CA');
+                    if ($certContent) {
+                        $certContent = str_replace('\n', "\n", $certContent);
+                        $tmpFile = sys_get_temp_dir() . '/aiven-ca.pem';
+                        file_put_contents($tmpFile, $certContent);
+                        $attr = PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA;
+                        return [$attr => $tmpFile];
+                    }
                 }
 
-                // Jika ada path file cert, pakai itu
-                $caFile = env('MYSQL_ATTR_SSL_CA');
-                if ($caFile && file_exists(base_path($caFile))) {
-                    $attr = PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA;
-                    return [$attr => base_path($caFile)];
-                }
-
-                // Tidak ada SSL — koneksi biasa tanpa SSL
+                // Koneksi tanpa SSL
                 return [
                     PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false,
                 ];
