@@ -14,9 +14,14 @@ use App\Http\Controllers\ProfileController;
 Route::get('/debug-taskmate2026', function () {
     try {
         $user = \App\Models\Pengguna::count();
-        return '<pre>DB OK - jumlah pengguna: ' . $user . '</pre>';
+        // Simulasikan logic DashboardController
+        $userId = 1;
+        $totalTugas = \App\Models\Tugas::where('pengguna_id', $userId)->count();
+        $tugasTerbaru = \App\Models\Tugas::with('mataKuliah')->where('pengguna_id', $userId)->latest()->take(5)->get();
+        $totalMataKuliah = \App\Models\MataKuliah::where('pengguna_id', $userId)->count();
+        return '<pre>DB OK - pengguna: ' . $user . ', tugas: ' . $totalTugas . ', matkul: ' . $totalMataKuliah . '</pre>';
     } catch (\Throwable $e) {
-        return '<pre>ERROR: ' . $e->getMessage() . '</pre>';
+        return '<pre>ERROR: ' . $e->getMessage() . "\n" . $e->getFile() . ':' . $e->getLine() . '</pre>';
     }
 });
 
