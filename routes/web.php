@@ -126,11 +126,9 @@ Route::middleware('auth')->group(function () {
 });
 
 // TEMPORARY MIGRATE ROUTE — HAPUS SETELAH MIGRASI BERHASIL
-Route::get('/run-migrate-' . env('APP_KEY', 'secret'), function () {
-    $output = [];
+Route::get('/run-migrate-taskmate2026', function () {
     \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-    $output[] = \Illuminate\Support\Facades\Artisan::output();
+    $out = \Illuminate\Support\Facades\Artisan::output();
     \Illuminate\Support\Facades\Artisan::call('config:clear');
-    $output[] = \Illuminate\Support\Facades\Artisan::output();
-    return '<pre>' . implode("\n", $output) . '</pre>';
+    return '<pre>' . $out . '</pre>';
 });
