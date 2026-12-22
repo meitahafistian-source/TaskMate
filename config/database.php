@@ -59,9 +59,28 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            'options' => (function () {
+                if (!extension_loaded('pdo_mysql')) return [];
+
+                // Jika ada file cert langsung, pakai itu
+                $caFile = env('MYSQL_ATTR_SSL_CA');
+                if ($caFile && file_exists(base_path($caFile))) {
+                    $attr = PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA;
+                    return [$attr => base_path($caFile)];
+                }
+
+                // Jika cert disimpan sebagai string di env (DB_SSL_CA), tulis ke file temp
+                $certContent = env('DB_SSL_CA');
+                if ($certContent) {
+                    $certContent = str_replace('\n', "\n", $certContent);
+                    $tmpFile = sys_get_temp_dir() . '/aiven-ca.pem';
+                    file_put_contents($tmpFile, $certContent);
+                    $attr = PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA;
+                    return [$attr => $tmpFile];
+                }
+
+                return [];
+            })(),
         ],
 
         'mariadb' => [
