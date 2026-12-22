@@ -124,3 +124,13 @@ Route::middleware('auth')->group(function () {
         Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');    
 });
+
+// TEMPORARY MIGRATE ROUTE — HAPUS SETELAH MIGRASI BERHASIL
+Route::get('/run-migrate-' . env('APP_KEY', 'secret'), function () {
+    $output = [];
+    \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+    $output[] = \Illuminate\Support\Facades\Artisan::output();
+    \Illuminate\Support\Facades\Artisan::call('config:clear');
+    $output[] = \Illuminate\Support\Facades\Artisan::output();
+    return '<pre>' . implode("\n", $output) . '</pre>';
+});
