@@ -127,8 +127,11 @@ Route::middleware('auth')->group(function () {
 
 // TEMPORARY MIGRATE ROUTE — HAPUS SETELAH MIGRASI BERHASIL
 Route::get('/run-migrate-taskmate2026', function () {
-    \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-    $out = \Illuminate\Support\Facades\Artisan::output();
-    \Illuminate\Support\Facades\Artisan::call('config:clear');
-    return '<pre>' . $out . '</pre>';
+    try {
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        $out = \Illuminate\Support\Facades\Artisan::output();
+        return '<pre>OK: ' . $out . '</pre>';
+    } catch (\Throwable $e) {
+        return '<pre>ERROR: ' . $e->getMessage() . "\n\n" . $e->getTraceAsString() . '</pre>';
+    }
 });
