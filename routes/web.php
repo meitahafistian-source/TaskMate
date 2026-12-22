@@ -10,7 +10,17 @@ use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\RiwayatPengerjaanController;
 use App\Http\Controllers\ProfileController;
 
-// HALAMAN UTAMA (LANDING PAGE)
+// TEMPORARY DEBUG ROUTE — HAPUS SETELAH SELESAI
+Route::get('/debug-taskmate2026', function () {
+    try {
+        $user = \App\Models\Pengguna::count();
+        return '<pre>DB OK - jumlah pengguna: ' . $user . '</pre>';
+    } catch (\Throwable $e) {
+        return '<pre>ERROR: ' . $e->getMessage() . '</pre>';
+    }
+});
+
+
 Route::get('/', function () {
     if (Auth::check()) {
         return redirect()->route('dashboard');
