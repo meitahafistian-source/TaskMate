@@ -62,13 +62,6 @@ return [
             'options' => (function () {
                 if (!extension_loaded('pdo_mysql')) return [];
 
-                // Jika ada file cert langsung, pakai itu
-                $caFile = env('MYSQL_ATTR_SSL_CA');
-                if ($caFile && file_exists(base_path($caFile))) {
-                    $attr = PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA;
-                    return [$attr => base_path($caFile)];
-                }
-
                 // Jika cert disimpan sebagai string di env (DB_SSL_CA), tulis ke file temp
                 $certContent = env('DB_SSL_CA');
                 if ($certContent) {
@@ -79,7 +72,17 @@ return [
                     return [$attr => $tmpFile];
                 }
 
-                return [];
+                // Jika ada path file cert, pakai itu
+                $caFile = env('MYSQL_ATTR_SSL_CA');
+                if ($caFile && file_exists(base_path($caFile))) {
+                    $attr = PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA;
+                    return [$attr => base_path($caFile)];
+                }
+
+                // Tidak ada SSL — koneksi biasa tanpa SSL
+                return [
+                    PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false,
+                ];
             })(),
         ],
 
